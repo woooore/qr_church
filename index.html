@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>온라인 헌금 안내 | QR 계좌이체</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 3v18M6.5 8.5h11"/>
+        </svg>
+      </div>
+      <p class="hero-eyebrow" id="page-subtitle">주보 QR 계좌이체</p>
+      <h1 class="hero-title" id="church-name">온라인 헌금 안내</h1>
+      <p class="hero-desc">아래에서 토스 바로 송금 또는 계좌번호 복사로 간편하게 헌금하실 수 있습니다.</p>
+    </header>
+
+    <main id="main-content" class="stack">
+      <section class="card account-card" aria-labelledby="account-heading">
+        <div class="card-header">
+          <h2 id="account-heading" class="section-label">헌금 계좌 정보</h2>
+          <span class="bank-badge" id="bank-name">KB국민은행</span>
+        </div>
+
+        <div class="account-box">
+          <p class="account-number" id="account-number">729602-04-113142</p>
+          <p class="account-holder">예금주: <span id="account-holder">테스트 계좌</span></p>
+        </div>
+
+        <button type="button" id="copy-account-btn" class="btn btn-secondary">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>계좌번호 복사하기</span>
+        </button>
+      </section>
+
+      <section class="card transfer-card" aria-labelledby="transfer-heading">
+        <h2 id="transfer-heading" class="section-label">간편 송금 (토스)</h2>
+
+        <form id="transfer-form" class="transfer-form" novalidate>
+          <fieldset class="preset-fieldset">
+            <legend class="field-label">금액 선택 <span class="optional-tag">(선택)</span></legend>
+            <div class="preset-grid" id="preset-grid"></div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="amount-input" class="field-label">직접 입력</label>
+            <p id="amount-hint" class="field-hint">비워두면 토스 앱에서 금액을 직접 입력할 수 있습니다.</p>
+            <div class="amount-input-wrap">
+              <input
+                type="text"
+                id="amount-input"
+                name="amount"
+                inputmode="numeric"
+                enterkeyhint="done"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="예: 50,000"
+                aria-describedby="amount-hint"
+              >
+              <span class="input-suffix" aria-hidden="true">원</span>
+            </div>
+          </div>
+
+          <div class="action-stack">
+            <button type="submit" id="toss-send-btn" class="btn btn-toss">
+              <span>토스로 바로 송금하기</span>
+            </button>
+
+            <a
+              id="kakaopay-send-btn"
+              class="btn btn-kakao"
+              href="#"
+              hidden
+              rel="noopener noreferrer"
+            >
+              <span>카카오페이로 송금하기</span>
+            </a>
+          </div>
+        </form>
+
+        <p class="helper-note" id="toss-fallback-note">
+          토스 앱이 설치된 스마트폰에서 은행과 계좌번호가 자동으로 입력됩니다.
+        </p>
+      </section>
+
+      <section class="card guide-card" aria-labelledby="guide-heading">
+        <h2 id="guide-heading" class="section-label">카카오뱅크 · 은행 앱 이용 안내</h2>
+        <ol class="guide-list">
+          <li>위 <strong>계좌번호 복사하기</strong> 버튼을 누릅니다.</li>
+          <li>사용 중인 은행 앱(카카오뱅크, KB스타뱅킹, 신한, 우리, 하나, 농협 등)을 엽니다.</li>
+          <li>이체 화면에서 복사된 계좌번호를 붙여넣어 송금합니다.</li>
+        </ol>
+        <div class="memo-tip">
+          <p class="memo-tip-title">입금자명 작성 예시</p>
+          <p class="memo-tip-text">홍길동 십일조 / 홍길동 감사헌금</p>
+          <div class="tag-row" id="offering-type-tags"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <a href="qr.html" class="footer-link">주보 인쇄용 QR 코드 보기</a>
+    </footer>
+  </div>
+
+  <div id="status-toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
